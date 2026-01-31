@@ -1,5 +1,7 @@
 import pygame
 
+from player import Player
+
 from logger import log_state
 
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
@@ -8,23 +10,36 @@ from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 def main():
     print("Starting Asteroids with pygame version: 2.6.1")
     print(f"Screen width: {SCREEN_WIDTH}")
-    print(f"Screen height: {SCREEN_HEIGHT-300}")
+    print(f"Screen height: {SCREEN_HEIGHT}")
 
     pygame.init()
 
-    log_state()
-    
-    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT-300))
+    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    clock = pygame.time.Clock()
+
+    dt = 0
+
+    player1 = Player(
+        x = SCREEN_WIDTH / 2,
+        y = SCREEN_HEIGHT / 2
+    )
+ 
     while True: 
+
         log_state()
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return    
-        
+         
         screen.fill("black")
+        player1.draw(screen)
         pygame.display.flip()
+
+        dt = clock.tick(60) / 1000
+
+#        print(dt)
 
         
     
