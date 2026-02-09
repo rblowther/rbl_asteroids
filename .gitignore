@@ -11,3 +11,4 @@ wheels/
 game_state.jsonl
 *.pyc
 .DS_Store
+game_events.jsonl
